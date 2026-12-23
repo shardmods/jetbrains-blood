@@ -1,0 +1,7 @@
+<idea-plugin>
+  <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+    <server id="shardmods.blood" name="Blood"
+            factoryClass="io.github.shardmods.blood.BloodServerFactory"/>
+    <fileNamePatternMapping patterns="*.blood" serverId="shardmods.blood" languageId="blood"/>
+  </extensions>
+</idea-plugin>
