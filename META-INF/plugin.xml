@@ -1,0 +1,13 @@
+<idea-plugin>
+  <id>io.github.shardmods.blood</id>
+  <name>Blood</name>
+  <version>0.1.0</version>
+  <vendor url="https://github.com/shardmods/jetbrains-blood">shardmods</vendor>
+  <description>Syntax highlighting for .blood files using Anomaly's Blood TextMate grammar.</description>
+  <idea-version since-build="253"/>
+  <depends>com.intellij.modules.lang</depends>
+  <depends>org.jetbrains.plugins.textmate</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <textmate.bundleProvider implementation="io.github.shardmods.blood.BloodBundleProvider"/>
+  </extensions>
+</idea-plugin>
