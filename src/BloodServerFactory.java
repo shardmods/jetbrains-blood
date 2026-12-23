@@ -16,6 +16,13 @@ public final class BloodServerFactory implements LanguageServerFactory {
     }
 
     static ProcessStreamConnectionProvider provider(String root) {
+        String fork = System.getenv("BLOOD_SHARIFHSN_LSP");
+        if (fork != null && !fork.isBlank()) {
+            Path binary = Path.of(fork);
+            if (binary.isAbsolute() && Files.isRegularFile(binary) && Files.isExecutable(binary)) {
+                return new ProcessStreamConnectionProvider(List.of(fork, "lsp"), root) {};
+            }
+        }
         String executable = System.getenv("BLOOD_EXECUTABLE");
         if (executable == null || executable.isBlank()) {
             String name = File.separatorChar == '\\' ? "blood.exe" : "blood";
