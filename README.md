@@ -8,6 +8,17 @@ Blood editing and syntax highlighting for `.blood` files in JetBrains IDEs 2025.
 
 The plugin registers [Anomaly's Blood TextMate bundle](https://github.com/anomalyco/blood/tree/b9a28ff65e2aa96d4aeee3d4c0ed570508b41994/editors/textmate). For a highlighting-only installation, add the extracted `bundle` directory in **Settings → Editor → TextMate Bundles** instead of installing the plugin.
 
+## What's new in 0.4
+
+[Blood Editor Tools](https://github.com/shardmods/blood-editor-tools/tree/e8a1c935d2d9da0e661dca8c2109238e98348f85) ships with the extension. It runs alongside the native server.
+
+- Find references, highlight occurrences, explore direct calls in both directions, and jump to named types and explicit implementations. Each call site has its own range.
+- See semantic highlighting, declaration comments in completions, and inferred hints for simple constructors and calls. Format selected lines or rename a simple local. Rename declines ambiguous scopes.
+- Save to see compiler lint findings on matching declarations. Set `BLOOD_LINT_ON_SAVE=0` to opt out. Quick fixes can remove obsolete `let mut` syntax.
+- On Linux with GDB, choose **Blood: Debug to cursor (GDB)** from code actions. Confirm to build the nearest package, stop at the line and step through the stack using prompts. Requires a saved file, a simple relative path without spaces and a program that needs no stdin.
+
+Available commands depend on the editor's LSP client. The source index watches existing workspace folders and prioritizes open buffers. References, type hints and call hierarchy can miss complex expressions, aliases and dynamic dispatch. Use the compiler for validation.
+
 ## Enable language tools
 
 Enable **TextMate Bundles**, install [LSP4IJ](https://github.com/redhat-developer/lsp4ij) and enable Code Vision for inline actions. The extension registers Blood and Blood Editor Tools for `*.blood` files. Set `BLOOD_NODE` to an absolute Node executable if needed.

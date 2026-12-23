@@ -71,7 +71,7 @@ function native() {
     bin = compiler();
   }
   if (!bin) throw new Error("Install Blood or set BLOOD_EXECUTABLE");
-  const child = spawn(bin, ["lsp"], { stdio: "inherit" });
+  const child = spawn(bin, process.argv.length > 2 ? process.argv.slice(2) : ["lsp"], { stdio: "inherit" });
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => child.kill(signal));
   child.on("exit", (code) => process.exit(code ?? 1));
 }
