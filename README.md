@@ -1,6 +1,6 @@
 # Blood for JetBrains IDEs
 
-Syntax highlighting for `.blood` files in JetBrains IDEs 2025.3 or later with the **TextMate Bundles** plugin enabled. Highlighting works without the compiler.
+Blood editing and syntax highlighting for `.blood` files in JetBrains IDEs 2025.3 or later with the **TextMate Bundles** plugin enabled. Highlighting works without the compiler.
 
 1. Download [Blood.zip](https://github.com/shardmods/jetbrains-blood/releases/latest/download/Blood.zip). Keep it zipped.
 2. Open **Settings → Plugins → ⚙ → Install Plugin from Disk** and select the ZIP.
@@ -8,18 +8,39 @@ Syntax highlighting for `.blood` files in JetBrains IDEs 2025.3 or later with th
 
 The plugin registers [Anomaly's Blood TextMate bundle](https://github.com/anomalyco/blood/tree/b9a28ff65e2aa96d4aeee3d4c0ed570508b41994/editors/textmate). For a highlighting-only installation, add the extracted `bundle` directory in **Settings → Editor → TextMate Bundles** instead of installing the plugin.
 
-## Native language server
+## Enable language tools
 
-Install [Blood](https://github.com/anomalyco/blood) and make sure `blood --version` works. The editor uses your local `blood lsp` over standard input and output.
+Enable **TextMate Bundles**, install [LSP4IJ](https://github.com/redhat-developer/lsp4ij) and enable Code Vision for inline actions. The extension registers Blood and Blood Editor Tools for `*.blood` files. Set `BLOOD_NODE` to an absolute Node executable if needed.
 
-Install and enable [LSP4IJ](https://github.com/redhat-developer/lsp4ij) in Settings → Plugins. The Blood plugin registers the server automatically for `.blood` files through LSP4IJ. Tested against the 0.31.0 API.
+Install Node.js 20 or newer on the editor's PATH. No npm dependencies are needed. Open the directory containing `workspace.blood` or `package.blood`, then open a saved Blood file. Highlighting works independently of these servers.
 
-If Blood is outside the IDE's PATH, set the `BLOOD_EXECUTABLE` environment variable to the full executable path before launching the IDE.
+- **Blood** runs the compiler's native `blood lsp` for live diagnostics, hover, definitions, document and workspace symbols, and folding.
+- **Blood Editor Tools** adds completion for identifiers, workspace declarations and standard library names, snippets, signature help, parameter hints and formatting. Try typing `std.text.jo` or formatting a function containing `let x=1`.
 
-Open the folder containing `workspace.blood`, then open a `.blood` file and try Go to Definition on a function call. Blood 0.0.19 supports hover, definitions, document and workspace symbols, and folding ranges. It does not offer completion or find references.
+Completion and hints use a source index, not compiler type inference. The helper scans up to 2,000 Blood files, skips hidden and generated directories, and reads the compiler's bundled standard library signatures when present. Restart the servers after switching versions or completing a first-time download to refresh the index. The formatter adjusts indentation and spacing while preserving statement boundaries. Native formatting is tracked in [Blood #1166](https://github.com/anomalyco/blood/issues/1166).
+
+## Run and inspect code
+
+Save the project first. Use **Blood tasks…** above the file or in code actions to check, lint, build, run, benchmark, preview lint fixes, inspect dependencies, list symbols or rerun failed tests. These commands execute your project's code. Only use them in trusted projects.
+
+- Click **Run project** beside `main` to run the configured entry point.
+- Click a literal test name to run just that file and name using `--exact`. Interpolated or escaped names are skipped.
+- On a symbol, request code actions for compiler-reported callers, documentation or expanded code. Bare names are qualified with the current namespace. This lookup works best on declarations and fully qualified names. It does not resolve local aliases or perform workspace rename.
+
+The editor controls how actions and messages appear. The helper shows up to 6,000 characters per result and runs noninteractive commands with a five-minute limit.
+
+## Compiler setup
+
+Use `BLOOD_EXECUTABLE` for a custom executable. Otherwise the launcher checks PATH, common Blood installation directories and its private cache. If no compiler is found on supported Linux or macOS hosts, it runs [Blood's official installer](https://github.com/anomalyco/blood/blob/v0.0.19/tools/install/install.sh) to download a stable release into `~/.cache/blood-editors` without changing the user default.
+
+Set `BLOOD_AUTO_DOWNLOAD=0` before starting the editor to skip automatic installation, or `BLOOD_OFFLINE=1` for offline use. On other platforms install Blood manually.
+
+Use the task menu to list managed versions, install a release, pin the project or change the user default. The project pin updates the Blood manifest. Install a managed version before selecting it. The private download cache is separate from the compiler's managed versions.
 
 ## Build
 
 Run `./build.sh` with JDK 21, curl, sha256sum, unzip and zip on PATH. The script downloads the pinned JetBrains compile dependencies, verifies their checksums and writes `build/Blood.zip`.
+
+Run `node --test tests/*.cjs` to test the editor helper and task selection.
 
 Community distribution under the [MIT license](LICENSE).

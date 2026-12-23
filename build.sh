@@ -21,5 +21,6 @@ unzip -p build/lsp4ij.zip "lsp4ij/lib/lsp4ij-$lsp_version.jar" > build/deps/lsp4
 javac --release 21 -cp 'build/deps/*' -d build/classes src/*.java
 jar cf build/Blood/lib/blood.jar META-INF/*.xml -C build/classes .
 cp -R bundle build/Blood/
+cp -R tools build/Blood/
 cp LICENSE build/Blood/
 (cd build && zip -qr -FS Blood.zip Blood)

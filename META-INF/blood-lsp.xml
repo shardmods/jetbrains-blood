@@ -3,5 +3,8 @@
     <server id="shardmods.blood" name="Blood"
             factoryClass="io.github.shardmods.blood.BloodServerFactory"/>
     <fileNamePatternMapping patterns="*.blood" serverId="shardmods.blood" languageId="blood"/>
+    <server id="shardmods.blood.tools" name="Blood Editor Tools"
+            factoryClass="io.github.shardmods.blood.ToolsServerFactory"/>
+    <fileNamePatternMapping patterns="*.blood" serverId="shardmods.blood.tools" languageId="blood"/>
   </extensions>
 </idea-plugin>

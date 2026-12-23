@@ -1,9 +1,9 @@
 <idea-plugin>
   <id>io.github.shardmods.blood</id>
   <name>Blood</name>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <vendor url="https://github.com/shardmods/jetbrains-blood">shardmods</vendor>
-  <description>Syntax highlighting for .blood files and optional native language support via LSP4IJ.</description>
+  <description>Blood highlighting, native navigation, completions, formatting, tasks and runnable tests via LSP4IJ.</description>
   <idea-version since-build="253"/>
   <depends>com.intellij.modules.lang</depends>
   <depends>org.jetbrains.plugins.textmate</depends>

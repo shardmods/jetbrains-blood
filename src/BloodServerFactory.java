@@ -5,6 +5,9 @@ import com.redhat.devtools.lsp4ij.LanguageServerFactory;
 import com.redhat.devtools.lsp4ij.server.ProcessStreamConnectionProvider;
 import com.redhat.devtools.lsp4ij.server.StreamConnectionProvider;
 import java.util.List;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public final class BloodServerFactory implements LanguageServerFactory {
     @Override
@@ -15,7 +18,18 @@ public final class BloodServerFactory implements LanguageServerFactory {
     static ProcessStreamConnectionProvider provider(String root) {
         String executable = System.getenv("BLOOD_EXECUTABLE");
         if (executable == null || executable.isBlank()) {
-            executable = "blood";
+            String name = File.separatorChar == '\\' ? "blood.exe" : "blood";
+            for (String dir : System.getenv().getOrDefault("PATH", "").split(File.pathSeparator)) {
+                if (!Path.of(dir).isAbsolute()) continue;
+                Path file = Path.of(dir, name);
+                if (Files.isRegularFile(file) && Files.isExecutable(file)) {
+                    executable = file.toString();
+                    break;
+                }
+            }
+            if (executable == null || executable.isBlank()) {
+                return ToolsServerFactory.provider(root, ToolsServerFactory.toolsDirectory(), "compiler.cjs");
+            }
         }
         return new ProcessStreamConnectionProvider(List.of(executable, "lsp"), root) {};
     }
