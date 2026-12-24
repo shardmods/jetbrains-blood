@@ -11,7 +11,7 @@ import java.util.List;
 public final class ToolsServerFactory implements LanguageServerFactory {
     @Override
     public StreamConnectionProvider createConnectionProvider(Project project) {
-        return provider(project.getBasePath(), toolsDirectory(), "tools.cjs");
+        return provider(project.getBasePath(), toolsDirectory(), "tools.cjs", AnalyzerToggle.enabled(project));
     }
 
     static Path toolsDirectory() {
@@ -20,8 +20,14 @@ public final class ToolsServerFactory implements LanguageServerFactory {
     }
 
     static ProcessStreamConnectionProvider provider(String root, Path tools, String script) {
+        return provider(root, tools, script, false);
+    }
+
+    static ProcessStreamConnectionProvider provider(String root, Path tools, String script, boolean analyzer) {
         String node = System.getenv("BLOOD_NODE");
         if (node == null || node.isBlank()) node = "node";
-        return new ProcessStreamConnectionProvider(List.of(node, tools.resolve(script).toString()), root) {};
+        var args = new java.util.ArrayList<>(List.of(node, tools.resolve(script).toString()));
+        if (analyzer) args.add("--analyzer");
+        return new ProcessStreamConnectionProvider(args, root) {};
     }
 }

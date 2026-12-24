@@ -7,4 +7,10 @@
             factoryClass="io.github.shardmods.blood.ToolsServerFactory"/>
     <fileNamePatternMapping patterns="*.blood" serverId="shardmods.blood.tools" languageId="blood"/>
   </extensions>
+  <actions>
+    <action id="Blood.UseAnalyzer" class="io.github.shardmods.blood.AnalyzerToggle"
+            text="Use Blood Analyzer" description="Download and use Blood Analyzer for this project">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+  </actions>
 </idea-plugin>

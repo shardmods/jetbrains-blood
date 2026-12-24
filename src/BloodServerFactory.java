@@ -12,6 +12,8 @@ import java.nio.file.Path;
 public final class BloodServerFactory implements LanguageServerFactory {
     @Override
     public StreamConnectionProvider createConnectionProvider(Project project) {
+        if (AnalyzerToggle.enabled(project) || "1".equals(System.getenv("BLOOD_ANALYZER")))
+            return ToolsServerFactory.provider(project.getBasePath(), ToolsServerFactory.toolsDirectory(), "compiler.cjs", true);
         return provider(project.getBasePath());
     }
 
