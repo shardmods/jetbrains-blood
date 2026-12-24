@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>io.github.shardmods.blood</id>
   <name>Blood</name>
-  <version>0.7.1</version>
+  <version>0.7.2</version>
   <vendor url="https://github.com/shardmods/jetbrains-blood">shardmods</vendor>
   <description>Blood highlighting, native navigation, completions, formatting, tasks and runnable tests via LSP4IJ.</description>
   <idea-version since-build="253"/>
